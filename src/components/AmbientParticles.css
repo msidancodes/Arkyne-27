@@ -1,0 +1,82 @@
+
+/* =========================================
+   ARKYNE'27 — GOLDEN AMBIENT PARTICLES
+========================================= */
+
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  opacity: 0.42;
+}
+
+.ambient-particle {
+  position: absolute;
+  display: block;
+
+  border-radius: 50%;
+  background: #d6a85e;
+
+  box-shadow:
+    0 0 6px rgba(225, 179, 99, 0.65),
+    0 0 12px rgba(225, 179, 99, 0.25);
+
+  opacity: 0;
+
+  animation: ambientFloat linear infinite;
+  will-change: transform, opacity;
+}
+
+/* PARTICLE MOVEMENT */
+
+@keyframes ambientFloat {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.6);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.65;
+  }
+
+  75% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate3d(25px, -120px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .ambient-particles {
+    opacity: 0.34;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .ambient-particles {
+    opacity: 0.24;
+  }
+
+  .ambient-particle {
+    box-shadow: 0 0 7px rgba(225, 179, 99, 0.35);
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-particles {
+    display: none;
+  }
+}

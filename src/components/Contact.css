@@ -1,0 +1,370 @@
+
+/* =========================================
+   ARKYNE'27 — CONTACT / THE FINAL DESTINATION
+   CINEMATIC REFINEMENT
+========================================= */
+
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 125px 6% 75px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #0b090e 0%,
+      #100b15 55%,
+      #09080c 100%
+    );
+}
+
+.contact-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(105, 62, 135, 0.16),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(193, 145, 75, 0.08),
+      transparent 55%
+    );
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+/* HEADING */
+
+.contact-heading {
+  max-width: 850px;
+  margin: 0 auto 68px;
+  text-align: center;
+}
+
+.contact-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #c9a76b;
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+}
+
+.contact-overline {
+  margin: 27px 0 17px;
+  color: rgba(219, 192, 145, 0.65);
+  font-size: 0.63rem;
+  letter-spacing: 0.26em;
+}
+
+.contact-heading h2 {
+  margin: 0;
+  color: #eee6d8;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.5rem, 5.4vw, 5rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+
+.contact-heading h2 span {
+  display: block;
+  color: #d5b16d;
+}
+
+.contact-description {
+  max-width: 570px;
+  margin: 23px auto 0;
+  color: rgba(232, 225, 213, 0.58);
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+/* CONTACT GRID */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* CONTACT CARDS */
+
+.contact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 285px;
+  padding: 30px 27px 27px;
+  overflow: hidden;
+  border: 1px solid rgba(215, 177, 108, 0.15);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(126, 87, 139, 0.09),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(255, 255, 255, 0.008)
+    );
+  transition:
+    border-color 0.5s ease,
+    background 0.5s ease,
+    transform 0.5s ease;
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 1px;
+  background: #cda866;
+  transition: width 0.5s ease;
+}
+
+.contact-card::after {
+  content: '';
+  position: absolute;
+  right: -55px;
+  bottom: -75px;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(215, 177, 108, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(215, 177, 108, 0.4);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(126, 87, 139, 0.13),
+      transparent 55%
+    ),
+    rgba(215, 177, 108, 0.025);
+}
+
+.contact-card:hover::before {
+  width: 100%;
+}
+
+/* ICON */
+
+.contact-card-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(215, 177, 108, 0.28);
+  color: #d5b16d;
+  background: rgba(215, 177, 108, 0.055);
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.contact-card:hover .contact-card-icon {
+  color: #f0d8a6;
+  background: rgba(126, 87, 139, 0.2);
+  border-color: rgba(215, 177, 108, 0.55);
+}
+
+/* CARD TEXT */
+
+.contact-card-label {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 11px;
+  color: #c9a76b;
+  font-size: 0.59rem;
+  letter-spacing: 0.2em;
+}
+
+.contact-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 11px;
+  color: #eee6d8;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.contact-card > p:not(.contact-card-label) {
+  position: relative;
+  z-index: 1;
+  max-width: 310px;
+  margin: 0;
+  color: rgba(232, 225, 213, 0.55);
+  font-size: 0.81rem;
+  line-height: 1.8;
+}
+
+.contact-placeholder {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 23px;
+  color: rgba(215, 177, 108, 0.65);
+  font-size: 0.65rem;
+  letter-spacing: 0.07em;
+}
+
+/* FINAL BRAND MOMENT */
+
+.contact-ending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100px;
+  text-align: center;
+}
+
+.contact-ending-line {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 55px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(215, 177, 108, 0.38),
+    transparent
+  );
+}
+
+.contact-ending-label {
+  margin: 0 0 12px;
+  color: rgba(215, 177, 108, 0.65);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+}
+
+.contact-ending h3 {
+  margin: 0;
+  color: #d5b16d;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(3rem, 7.5vw, 5.8rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-shadow: 0 0 35px rgba(215, 177, 108, 0.13);
+}
+
+.contact-tagline {
+  margin: 13px 0 0;
+  color: rgba(238, 230, 216, 0.7);
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+}
+
+.contact-ending-symbol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  margin-top: 29px;
+  border: 1px solid rgba(215, 177, 108, 0.25);
+  border-radius: 50%;
+  color: #d5b16d;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-card:last-child {
+    grid-column: 1 / -1;
+    min-height: 245px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .contact-section {
+    padding: 100px 6% 65px;
+  }
+
+  .contact-heading {
+    margin-bottom: 55px;
+  }
+
+  .contact-overline {
+    margin-top: 25px;
+    font-size: 0.58rem;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+  }
+
+  .contact-description {
+    font-size: 0.82rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .contact-card,
+  .contact-card:last-child {
+    grid-column: auto;
+    min-height: 265px;
+    padding: 28px 25px;
+  }
+
+  .contact-ending {
+    margin-top: 85px;
+  }
+
+  .contact-ending-line {
+    margin-bottom: 48px;
+  }
+
+  .contact-tagline {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card,
+  .contact-card-icon {
+    transition: none !important;
+  }
+}

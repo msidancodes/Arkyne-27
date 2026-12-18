@@ -1,0 +1,219 @@
+
+/* =========================================
+   ARKYNE'27 — GLOBAL APPLICATION STYLES
+   THE LOST KINGDOM
+========================================= */
+
+/* GLOBAL RESET */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: auto;
+  scroll-padding-top: 90px;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+
+  background: #08070b;
+  color: #eee6d8;
+
+  font-family: var(--font-body, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  background: #08070b;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* GLOBAL MEDIA */
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* GLOBAL SELECTION */
+
+::selection {
+  color: #08070b;
+  background: #d5b16d;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08070b;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: rgba(213, 177, 109, 0.45);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(213, 177, 109, 0.75);
+}
+
+/* NOISE OVERLAY */
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 901;
+  pointer-events: none;
+  opacity: 0.035;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* ABOUT SECTION SPACING */
+
+#about .about-highlights {
+  padding-bottom: 30px;
+  border-bottom: 0;
+}
+
+#about .about-card-grid {
+  margin-bottom: 0;
+}
+
+#about .about-bottom-line {
+  position: relative;
+  margin-top: 35px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(214, 173, 98, 0.2);
+}
+
+/* PRELOADER INTERACTION */
+
+body.site-loading {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.site-shell.is-loading {
+  min-height: 100vh;
+}
+
+.site-shell.is-ready {
+  animation: websiteReveal 0.8s ease both;
+}
+
+@keyframes websiteReveal {
+  from {
+    opacity: 0.85;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 2px solid #d5b16d;
+  outline-offset: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .noise-overlay {
+    opacity: 0.025;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .site-shell.is-ready {
+    animation: none;
+  }
+}

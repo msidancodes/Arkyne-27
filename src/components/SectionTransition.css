@@ -1,0 +1,79 @@
+
+/* =========================================
+   ARKYNE'27 — CINEMATIC SECTION TRANSITION
+========================================= */
+
+.section-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.section-light-sweep {
+  position: absolute;
+  top: -10%;
+  left: 0vw;
+
+  width: 70vw;
+  height: 120%;
+
+  opacity: 0;
+  transform: skewX(-15deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(180, 130, 55, 0.015) 20%,
+    rgba(218, 176, 100, 0.10) 50%,
+    rgba(180, 130, 55, 0.025) 80%,
+    transparent 100%
+  );
+
+  filter: blur(22px);
+  will-change: transform, opacity;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .section-light-sweep {
+    width: 85vw;
+    filter: blur(20px);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .section-light-sweep {
+    width: 110vw;
+    height: 120%;
+
+    filter: blur(18px);
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(180, 130, 55, 0.012) 20%,
+      rgba(218, 176, 100, 0.075) 50%,
+      rgba(180, 130, 55, 0.02) 80%,
+      transparent 100%
+    );
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .section-light-sweep {
+    width: 120vw;
+    filter: blur(15px);
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .section-transition {
+    display: none;
+  }
+}

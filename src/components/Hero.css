@@ -1,0 +1,591 @@
+
+/* =========================================
+   ARKYNE'27 — THE LOST KINGDOM
+   CINEMATIC GAME WORLD HERO
+========================================= */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 130px 7vw 120px;
+  background: #08070b;
+  text-align: center;
+}
+
+/* WORLD BACKGROUND */
+
+.hero-background {
+  position: absolute;
+  inset: -3%;
+  z-index: -5;
+  background-image: url('/images/lost-kingdom-hero.png');
+  background-position: center 48%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transform: scale(1.04);
+}
+
+/* ENVIRONMENT DEPTH */
+
+.hero-world-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 6, 11, 0.42) 0%,
+      rgba(7, 6, 11, 0.08) 35%,
+      rgba(7, 6, 11, 0.22) 65%,
+      #08070b 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(7, 6, 11, 0.48),
+      transparent 35%,
+      transparent 65%,
+      rgba(7, 6, 11, 0.48)
+    );
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  box-shadow: inset 0 0 180px 55px rgba(0, 0, 0, 0.55);
+}
+
+/* PORTAL LIGHT */
+
+.hero-portal-glow {
+  position: absolute;
+  z-index: -3;
+  top: 25%;
+  left: 50%;
+  width: min(480px, 70vw);
+  height: min(480px, 70vw);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(224, 157, 61, 0.15),
+    rgba(119, 57, 164, 0.12) 35%,
+    transparent 70%
+  );
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+/* PARTICLES */
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-particle {
+  position: absolute;
+  display: block;
+  border-radius: 1px;
+  background: #ffc96a;
+  opacity: 0;
+  box-shadow:
+    0 0 7px #e9a849,
+    0 0 16px rgba(235, 159, 54, 0.5);
+  animation: kingdom-embers 8s ease-in-out infinite;
+}
+
+@keyframes kingdom-embers {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0) rotate(0);
+  }
+  25% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -120px, 0) rotate(90deg);
+  }
+}
+
+/* MAIN CONTENT */
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  will-change: transform;
+}
+
+/* INTRO */
+
+.hero-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 25px;
+  color: #f2c56e;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 15px rgba(244, 179, 72, 0.5);
+}
+
+.hero-intro svg {
+  color: #ffcd71;
+}
+
+.hero-edition {
+  margin-bottom: 15px;
+  color: #d5c3a5;
+  font-family: var(--font-tech);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+}
+
+/* MAIN TITLE */
+
+.hero-title-container {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.hero-title {
+  margin: 0;
+  color: #f8d58d;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 11vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    180deg,
+    #fff4cb 0%,
+    #f8d58b 30%,
+    #e7a43e 65%,
+    #9b571e 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 7px 18px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 0 28px rgba(221, 157, 55, 0.25));
+}
+
+.hero-apostrophe {
+  font-size: 0.55em;
+  letter-spacing: -0.02em;
+  vertical-align: top;
+  margin-left: 5px;
+}
+
+.hero-title-underline {
+  width: 70%;
+  height: 2px;
+  margin: 22px auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #dca64c,
+    #fff0b4,
+    #dca64c,
+    transparent
+  );
+  box-shadow: 0 0 15px rgba(237, 172, 73, 0.5);
+}
+
+/* TAGLINE */
+
+.hero-tagline-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.hero-tagline {
+  color: #ffdc94;
+  font-family: var(--font-tech);
+  font-size: clamp(12px, 1.5vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  text-shadow: 0 0 20px rgba(245, 178, 67, 0.35);
+}
+
+/* DESCRIPTION */
+
+.hero-description {
+  max-width: 470px;
+  margin: 24px auto 0;
+  color: #e0d4c5;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.025em;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* GAME BUTTONS */
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 35px;
+}
+
+.hero-primary-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 26px;
+
+  border: 1px solid #f2c36c;
+  background: linear-gradient(
+    135deg,
+    #f5ce7a,
+    #d99434
+  );
+
+  color: #211305;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+
+  box-shadow:
+    0 5px 0 #71451e,
+    0 10px 30px rgba(225, 153, 54, 0.25);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.hero-primary-button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.12);
+  box-shadow:
+    0 8px 0 #71451e,
+    0 15px 40px rgba(225, 153, 54, 0.4);
+}
+
+.hero-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f0e0c5;
+  font-family: var(--font-tech);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  transition: color 0.3s ease;
+}
+
+.hero-text-button:hover {
+  color: #ffd77e;
+}
+
+.hero-text-button span {
+  color: #f2bd5d;
+  font-size: 17px;
+}
+
+/* SIDE LABEL */
+
+.hero-side-label {
+  position: absolute;
+  top: 50%;
+  left: 27px;
+  z-index: 2;
+  color: rgba(245, 203, 131, 0.75);
+  font-family: var(--font-tech);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+
+/* BOTTOM BAR */
+
+.hero-bottom {
+  position: absolute;
+  z-index: 3;
+  right: 7vw;
+  bottom: 28px;
+  left: 7vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #c4ae8e;
+  font-family: var(--font-tech);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.hero-scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f5d89e;
+  transition: color 0.3s ease;
+}
+
+.hero-scroll-indicator svg {
+  color: #ffc45f;
+  animation: kingdom-scroll 1.7s ease-in-out infinite;
+}
+
+.hero-scroll-indicator:hover {
+  color: #fff;
+}
+
+@keyframes kingdom-scroll {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero {
+    padding-right: 5vw;
+    padding-left: 5vw;
+  }
+
+  .hero-background {
+    background-position: 50% center;
+  }
+
+  .hero-side-label {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100svh;
+    padding: 130px 5vw 110px;
+  }
+
+  .hero-background {
+    background-position: 50% center;
+  }
+
+  .hero-world-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 6, 11, 0.38),
+        rgba(7, 6, 11, 0.25) 40%,
+        rgba(7, 6, 11, 0.72) 75%,
+        #08070b 100%
+      );
+  }
+
+  .hero-intro {
+    gap: 8px;
+    font-size: 7px;
+    letter-spacing: 0.16em;
+    margin-bottom: 24px;
+  }
+
+  .hero-edition {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 12.5vw, 5rem);
+  }
+
+  .hero-title-underline {
+    margin-top: 17px;
+  }
+
+  .hero-tagline {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-description {
+    max-width: 330px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 28px;
+  }
+
+  .hero-primary-button {
+    min-height: 52px;
+    width: min(100%, 290px);
+    font-size: 9px;
+  }
+
+  .hero-bottom {
+    right: 5vw;
+    left: 5vw;
+    font-size: 7px;
+  }
+
+  .hero-bottom-left,
+  .hero-bottom-right {
+    display: none;
+  }
+
+  .hero-scroll-indicator {
+    margin: auto;
+  }
+
+  .hero-particle:nth-child(n + 16) {
+    display: none;
+  }
+
+  .hero-portal-glow {
+    top: 25%;
+    width: 85vw;
+    height: 85vw;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-particle,
+  .hero-scroll-indicator svg {
+    animation: none !important;
+  }
+
+  .hero-background {
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   HERO — CINEMATIC REFINEMENTS
+========================================= */
+
+.hero-background {
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+.hero-content {
+  backface-visibility: hidden;
+}
+
+.hero-title-underline {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-portal-glow {
+  left: 50%;
+  transform: translateX(-50%);
+  will-change: transform, opacity;
+}
+
+.hero-primary-button {
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+}
+
+.hero-primary-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.38),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  transition: left 0.8s ease;
+}
+
+.hero-primary-button:hover::before {
+  left: 140%;
+}
+
+.hero-text-button {
+  text-decoration: none;
+}
+
+.hero-scroll-indicator {
+  text-decoration: none;
+}
+
+.hero-scroll-indicator svg {
+  transition: transform 0.3s ease;
+}
+
+.hero-scroll-indicator:hover svg {
+  transform: translateY(5px);
+}
+
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: clamp(2.8rem, 12vw, 4.8rem);
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-description {
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-primary-button::before {
+    display: none;
+  }
+
+  .hero-title-underline {
+    transform: none !important;
+  }
+}
